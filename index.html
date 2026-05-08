@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaque Mate en el Césped: Convergencia Estratégica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF7;
+            color: #1F2937;
+        }
+
+        h1, h2, h3, .serif-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .nav-item.active {
+            background-color: #E5E7EB;
+            border-right: 4px solid #166534;
+            font-weight: 600;
+        }
+
+        .board-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 2px;
+            aspect-ratio: 1;
+        }
+        .board-cell {
+            background-color: #E5E7EB;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .board-cell:hover, .board-cell.highlight {
+            background-color: #86EFAC;
+        }
+        .board-cell.threat {
+            background-color: #FCA5A5;
+        }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row min-h-screen">
+
+    <nav class="w-full md:w-64 bg-white shadow-lg md:fixed md:h-screen z-10">
+        <div class="p-6 border-b border-gray-100">
+            <h1 class="text-2xl font-bold text-slate-800 leading-tight">Jaque Mate<br><span class="text-green-800 text-lg">en el Césped</span></h1>
+            <p class="text-xs text-gray-500 mt-2 font-mono">Reporte Analítico v2.0</p>
+        </div>
+        <ul class="flex md:flex-col overflow-x-auto md:overflow-visible text-sm text-gray-700 mt-4 px-2" id="nav-menu">
+            <li><button class="nav-item active w-full text-left px-4 py-3 rounded mb-1 whitespace-nowrap" data-target="intro">1. Resumen Ejecutivo</button></li>
+            <li><button class="nav-item w-full text-left px-4 py-3 rounded mb-1 whitespace-nowrap" data-target="espacio">2. Control Espacial</button></li>
+            <li><button class="nav-item w-full text-left px-4 py-3 rounded mb-1 whitespace-nowrap" data-target="valor">3. Valor y Métricas (IA)</button></li>
+            <li><button class="nav-item w-full text-left px-4 py-3 rounded mb-1 whitespace-nowrap" data-target="redes">4. Teoría de Redes</button></li>
+            <li><button class="nav-item w-full text-left px-4 py-3 rounded mb-1 whitespace-nowrap" data-target="juegos">5. Equilibrio de Nash</button></li>
+            <li><button class="nav-item w-full text-left px-4 py-3 rounded mb-1 whitespace-nowrap" data-target="conclusion">6. Conclusión</button></li>
+        </ul>
+    </nav>
+
+    <main class="flex-1 md:ml-64 p-6 md:p-12 overflow-y-auto">
+        
+        <section id="intro" class="tab-content active max-w-4xl mx-auto">
+            <p class="text-sm font-bold text-green-700 uppercase tracking-widest mb-2">Introducción</p>
+            <h2 class="text-4xl font-bold mb-6 text-slate-800">La Convergencia entre el Tablero y la Cancha</h2>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-8 text-lg leading-relaxed">
+                <p class="mb-4">El fútbol de élite moderno ha dejado de ser únicamente un juego de inspiración técnica para convertirse en un sistema complejo, optimizado matemáticamente. Como Analista de Datos Senior, la táctica de la Premier League contemporánea es funcionalmente indistinguible de la Teoría del Ajedrez de Alto Nivel.</p>
+                <p>Este informe interactivo explora cómo conceptos clásicos como el control del centro, el valor relativo de las piezas y el cálculo de variantes están siendo absorbidos por algoritmos de Inteligencia Artificial (como TacticAI de DeepMind), métricas de <em>Expected Threat (xT)</em> y Teoría de Redes.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-slate-800 text-white p-6 rounded-xl">
+                    <h3 class="text-xl font-bold mb-3 serif-font">♞ Paradigma del Ajedrez</h3>
+                    <ul class="list-disc list-inside space-y-2 text-slate-300">
+                        <li>Control de casillas centrales (d4, e4)</li>
+                        <li>Evaluación de motores (Stockfish)</li>
+                        <li>Estructura de peones (flexibilidad)</li>
+                        <li>Cálculo de variantes discretas</li>
+                    </ul>
+                </div>
+                <div class="bg-green-800 text-white p-6 rounded-xl">
+                    <h3 class="text-xl font-bold mb-3 serif-font">⚽ Paradigma del Fútbol</h3>
+                    <ul class="list-disc list-inside space-y-2 text-green-200">
+                        <li>Diagramas de Voronoi (dominio espacial)</li>
+                        <li>Métricas de xT y VAEP</li>
+                        <li>Sistemas de presión (Gegenpressing)</li>
+                        <li>Flujos geométricos y probabilísticos</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="espacio" class="tab-content max-w-4xl mx-auto">
+            <p class="text-sm font-bold text-green-700 uppercase tracking-widest mb-2">Heurística Espacial</p>
+            <h2 class="text-4xl font-bold mb-6 text-slate-800">Geometría del Dominio: Voronoi vs Centro</h2>
+            <p class="mb-6 text-gray-700 text-lg leading-relaxed">
+                En ajedrez, dominar las "casillas fuertes" centrales es fundamental. En fútbol, la análoga es el control del espacio a través de los <strong>Diagramas de Voronoi</strong>. Un diagrama de Voronoi divide la cancha en zonas de control basadas en qué jugador llegaría primero al balón.
+            </p>
+
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-8">
+                <h3 class="text-xl font-bold mb-4">Interactivo: Actividad de Piezas y Control de Espacio</h3>
+                <div class="flex gap-4 mb-4">
+                    <button id="btn-chess-view" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded text-sm transition">Modo Ajedrez (Centro)</button>
+                    <button id="btn-football-view" class="bg-green-700 hover:bg-green-600 text-white px-4 py-2 rounded text-sm transition">Modo Fútbol (Dispersión)</button>
+                </div>
+                <div class="flex justify-center">
+                    <div id="interactive-grid" class="board-grid w-full max-w-sm border-2 border-gray-800"></div>
+                </div>
+                <div class="mt-4 text-center text-sm font-semibold text-gray-600" id="grid-caption">
+                    Mostrando: Control de casillas centrales.
+                </div>
+            </div>
+        </section>
+
+        <section id="valor" class="tab-content max-w-4xl mx-auto">
+            <p class="text-sm font-bold text-green-700 uppercase tracking-widest mb-2">Analítica Avanzada</p>
+            <h2 class="text-4xl font-bold mb-6 text-slate-800">Stockfish vs Expected Threat (xT)</h2>
+            <p class="mb-6 text-gray-700 text-lg leading-relaxed">
+                Históricamente, el ajedrez asignaba valores estáticos. Hoy, motores como <strong>Stockfish</strong> evalúan posiciones dinámicamente. El fútbol evolucionó igual: de contar pases a usar <strong>xT (Expected Threat)</strong>.
+            </p>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-8">
+                <div class="chart-container">
+                    <canvas id="xtChart"></canvas>
+                </div>
+            </div>
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-xl border border-blue-100">
+                <h3 class="text-xl font-bold mb-2 text-indigo-900">🤖 El Impacto de la IA: Google DeepMind TacticAI</h3>
+                <p class="text-sm text-gray-700">TacticAI utiliza Redes Neuronales Geométricas para analizar jugadas a balón parado, tratando a los jugadores como nodos en un grafo, optimizando córners de forma similar a como Stockfish analiza variantes.</p>
+            </div>
+        </section>
+
+        <section id="redes" class="tab-content max-w-4xl mx-auto">
+            <p class="text-sm font-bold text-green-700 uppercase tracking-widest mb-2">Sistemas Complejos</p>
+            <h2 class="text-4xl font-bold mb-6 text-slate-800">Más allá de las Piezas: Centralidad y Nodos</h2>
+            <p class="mb-6 text-gray-700 text-lg leading-relaxed">
+                La <strong>Teoría de Redes</strong> demuestra que el fútbol es un sistema complejo de nodos y enlaces. Analizar los <em>"pasajes de centralidad" (Betweenness Centrality)</em> revela quién es el verdadero eje táctico por donde fluye el juego.
+            </p>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-8">
+                <div class="chart-container">
+                    <canvas id="networkChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="juegos" class="tab-content max-w-4xl mx-auto">
+            <p class="text-sm font-bold text-green-700 uppercase tracking-widest mb-2">Racionalidad Matemática</p>
+            <h2 class="text-4xl font-bold mb-6 text-slate-800">Equilibrio de Nash en el Fútbol</h2>
+            <p class="mb-4 text-gray-700 text-lg leading-relaxed">
+                En penales, se aplican estrategias mixtas. El objetivo es alcanzar un punto donde ningún jugador tenga incentivo para desviarse de su estrategia óptima probabilística.
+            </p>
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-8">
+                <div class="grid grid-cols-3 gap-2 text-center max-w-lg mx-auto">
+                    <div class="font-bold text-sm bg-gray-50 p-2 rounded">Arq \ Pat</div>
+                    <button class="kick-btn font-bold bg-green-100 text-green-800 p-2 rounded hover:bg-green-200" data-player="kicker" data-choice="left">Izq</button>
+                    <button class="kick-btn font-bold bg-green-100 text-green-800 p-2 rounded hover:bg-green-200" data-player="kicker" data-choice="right">Der</button>
+                    <button class="save-btn font-bold bg-slate-200 text-slate-800 p-2 rounded hover:bg-slate-300" data-player="keeper" data-choice="left">Salta Izq</button>
+                    <div class="payoff-cell p-4 border rounded bg-white text-xl font-bold text-gray-400" id="cell-LL">65%</div>
+                    <div class="payoff-cell p-4 border rounded bg-white text-xl font-bold text-gray-400" id="cell-LR">95%</div>
+                    <button class="save-btn font-bold bg-slate-200 text-slate-800 p-2 rounded hover:bg-slate-300" data-player="keeper" data-choice="right">Salta Der</button>
+                    <div class="payoff-cell p-4 border rounded bg-white text-xl font-bold text-gray-400" id="cell-RL">95%</div>
+                    <div class="payoff-cell p-4 border rounded bg-white text-xl font-bold text-gray-400" id="cell-RR">60%</div>
+                </div>
+                <div class="mt-6 p-4 bg-yellow-50 text-yellow-800 rounded text-sm hidden" id="nash-explanation">
+                    <strong>Resultado:</strong> <span id="nash-text"></span>
+                </div>
+            </div>
+        </section>
+
+        <section id="conclusion" class="tab-content max-w-4xl mx-auto mb-16">
+            <p class="text-sm font-bold text-green-700 uppercase tracking-widest mb-2">Reflexión Final</p>
+            <h2 class="text-4xl font-bold mb-6 text-slate-800">¿Hacia un Juego "Resuelto"?</h2>
+            <div class="prose prose-lg text-gray-700 max-w-none">
+                <p>El fútbol no será un juego matemáticamente "resuelto" por su naturaleza analógica y el error humano. Sin embargo, en la élite, ya es un juego tácticamente resuelto en la fase de preparación: la ventaja competitiva reside en la velocidad de procesamiento de datos y ejecución bajo presión.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const navItems = document.querySelectorAll('.nav-item');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navItems.forEach(nav => nav.classList.remove('active'));
+                tabContents.forEach(tab => tab.classList.remove('active'));
+                item.classList.add('active');
+                document.getElementById(item.getAttribute('data-target')).classList.add('active');
+            });
+        });
+
+        const gridContainer = document.getElementById('interactive-grid');
+        const btnChess = document.getElementById('btn-chess-view');
+        const btnFootball = document.getElementById('btn-football-view');
+        const gridCaption = document.getElementById('grid-caption');
+
+        for (let i = 0; i < 64; i++) {
+            const cell = document.createElement('div');
+            cell.classList.add('board-cell');
+            gridContainer.appendChild(cell);
+        }
+        const cells = document.querySelectorAll('.board-cell');
+
+        function renderChessView() {
+            cells.forEach(c => { c.innerHTML = ''; c.className = 'board-cell'; });
+            gridCaption.innerText = "Mostrando: Control del Centro.";
+            [27, 28, 35, 36].forEach(idx => { cells[idx].classList.add('highlight'); cells[idx].innerHTML = '♟'; });
+        }
+
+        function renderFootballView() {
+            cells.forEach(c => { c.innerHTML = ''; c.className = 'board-cell'; });
+            gridCaption.innerText = "Mostrando: Dispersión y amplitud.";
+            [9, 14, 27, 36, 49, 54].forEach(idx => { cells[idx].innerHTML = '⚽'; });
+        }
+
+        btnChess.addEventListener('click', renderChessView);
+        btnFootball.addEventListener('click', renderFootballView);
+        renderChessView();
+
+        new Chart(document.getElementById('xtChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Defensa Central', 'Pase Lateral', 'Dribbling Extremo', 'Pase entre Líneas'],
+                datasets: [{ label: 'Valor Tradicional', data: [1, 1, 2, 1], backgroundColor: '#94A3B8' },
+                           { label: 'Expected Threat (xT)', data: [0.01, 0.05, 0.15, 0.45], backgroundColor: '#166534' }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        new Chart(document.getElementById('networkChart'), {
+            type: 'bubble',
+            data: {
+                datasets: [{ label: 'Distribución (Rodri)', data: [{x: 50, y: 50, r: 25}], backgroundColor: '#166534' },
+                           { label: 'Finalizador', data: [{x: 85, y: 50, r: 10}], backgroundColor: '#334155' }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        let kickerChoice, keeperChoice;
+        function checkMatrix() {
+            if(kickerChoice && keeperChoice) {
+                const cellId = `cell-${keeperChoice[0].toUpperCase()}${kickerChoice[0].toUpperCase()}`;
+                document.querySelectorAll('.payoff-cell').forEach(c => c.className = 'payoff-cell p-4 border rounded bg-white text-gray-400');
+                const target = document.getElementById(cellId);
+                target.className = 'payoff-cell p-4 border rounded bg-green-600 text-white scale-110';
+                document.getElementById('nash-explanation').classList.remove('hidden');
+                document.getElementById('nash-text').innerText = kickerChoice === keeperChoice ? "El arquero adivinó." : "El pateador superó al arquero.";
+            }
+        }
+        document.querySelectorAll('.kick-btn').forEach(b => b.addEventListener('click', e => { kickerChoice = e.target.dataset.choice; checkMatrix(); }));
+        document.querySelectorAll('.save-btn').forEach(b => b.addEventListener('click', e => { keeperChoice = e.target.dataset.choice; checkMatrix(); }));
+    </script>
+</body>
+</html>
